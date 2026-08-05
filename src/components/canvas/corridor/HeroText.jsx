@@ -8,7 +8,7 @@ const RUBIK_SCRIBBLE_URL = '/fonts/RubikScribble-Regular.ttf';
 const CABIN_SKETCH_URL = '/fonts/CabinSketch-Regular.ttf';
 
 /**
- * HeroText Component - Custom styled for Shan
+ * HeroText Component - Custom styled for Amit
  */
 const HeroText = ({ position = [0, 0.3, 0] }) => {
     const groupRef = useRef();

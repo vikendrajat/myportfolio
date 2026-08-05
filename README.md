@@ -1,8 +1,8 @@
-# 🎨 Sketch Portfolio
+# 🎨 Amit Singh — Sketch Portfolio
 
 > **An immersive, hand-drawn 3D interactive portfolio experience built with React 19, Three.js, React Three Fiber, and GSAP.**
 
-🌐 **Live Demo:** [https://sketch-portfolio.shajith870.workers.dev/](https://sketch-portfolio.shajith870.workers.dev/)
+🌐 **Live Demo:** [https://amitsingh.dev/](https://amitsingh.dev/)
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## ✨ Overview
 
-**Sketch Portfolio** is a unique, sketch-book themed 3D interactive web app. It blends hand-drawn aesthetics with real-time 3D web graphics, spatial ambient audio, interactive room exploration, and smooth paper-style transitions.
+**Amit Singh — Sketch Portfolio** is a unique, sketch-book themed 3D interactive web app. It blends hand-drawn aesthetics with real-time 3D web graphics, spatial ambient audio, interactive room exploration, and smooth paper-style transitions.
 
 ---
 
@@ -53,7 +53,7 @@ Ensure you have **Node.js 18+** and **npm** installed on your system.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shajith23/sketch-portfolio.git
+git clone https://github.com/amitsingh/sketch-portfolio.git
 cd sketch-portfolio
 ```
 
@@ -94,7 +94,7 @@ Follow these step-by-step instructions to deploy the application on **Cloudflare
    Ensure all code is committed and pushed to your GitHub repository:
    ```bash
    git add .
-   git commit -m "docs: add deployment instructions"
+   git commit -m "docs: update author information to Amit Singh"
    git push origin main
    ```
 
@@ -145,7 +145,6 @@ If you want to deploy directly from your local terminal:
 
 ---
 
-
 ## 📂 Project Structure
 
 ```text
@@ -179,5 +178,5 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ---
 
 <p align="center">
-  Crafted with Shan❤️ and ☕ using React 19 & Three.js
+  Crafted with ❤️ and ☕ by Amit Singh using React 19 & Three.js
 </p>
