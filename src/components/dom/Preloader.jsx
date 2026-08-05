@@ -295,13 +295,13 @@ const Preloader = ({ onComplete, ready }) => {
         if (pathLeftRef.current) pathLeftRef.current.style.strokeDashoffset = strokeDashoffset;
         if (pathRightRef.current) pathRightRef.current.style.strokeDashoffset = strokeDashoffset;
 
-        let statusMsg = "Initializing Digital Experience...";
-        if (safeProgress < 25) statusMsg = "Sketching 3D Viewport Canvas...";
-        else if (safeProgress < 50) statusMsg = "Laying React & Next.js Foundation...";
-        else if (safeProgress < 70) statusMsg = "Calibrating GSAP & Motion Shaders...";
-        else if (safeProgress < 85) statusMsg = "Structuring Node.js & Supabase Systems...";
+        let statusMsg = "Loading Amit Singh Portfolio...";
+        if (safeProgress < 25) statusMsg = "Initializing AI/ML & Python Environment...";
+        else if (safeProgress < 50) statusMsg = "Loading FastAPI Microservices & Directus CMS...";
+        else if (safeProgress < 70) statusMsg = "Preparing LLM & RAG 3D Viewport...";
+        else if (safeProgress < 85) statusMsg = "Structuring Vector DBs (FAISS, Pinecone)...";
         else if (safeProgress < 95) statusMsg = "Optimizing Performance & Accessibility...";
-        else statusMsg = "Opening Digital Experience...";
+        else statusMsg = "Opening Amit Singh's 3D Experience...";
 
         if (statusLeftRef.current) statusLeftRef.current.innerText = statusMsg;
         if (statusRightRef.current) statusRightRef.current.innerText = statusMsg;
@@ -386,7 +386,7 @@ const Preloader = ({ onComplete, ready }) => {
           <RingLoader />
         </div>
         <div className="preloader__status" style={statusStyle} ref={statusLeftRef}>
-          Initializing Sketchbook...
+          Loading Amit Singh Portfolio...
         </div>
 
         {/* SVG is now INSIDE the clipped half */}
@@ -405,7 +405,7 @@ const Preloader = ({ onComplete, ready }) => {
           <RingLoader />
         </div>
         <div className="preloader__status" style={statusStyle} ref={statusRightRef}>
-          Initializing Sketchbook...
+          Loading Amit Singh Portfolio...
         </div>
 
         {/* SVG is now INSIDE the clipped half */}

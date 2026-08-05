@@ -1,8 +1,9 @@
 .achievement-popup {
     position: fixed;
     bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
+    right: 32px;
+    left: auto;
+    transform: translateY(100px);
     opacity: 0;
     pointer-events: none; // It's just a visual popup
     z-index: 110;
@@ -137,24 +138,24 @@
     @keyframes popupEnter {
         from {
             opacity: 0;
-            transform: translateX(-50%) translateY(50px);
+            transform: translateY(50px);
         }
 
         to {
             opacity: 1;
-            transform: translateX(-50%) translateY(0);
+            transform: translateY(0);
         }
     }
 
     @keyframes popupExit {
         from {
             opacity: 1;
-            transform: translateX(-50%) translateY(0);
+            transform: translateY(0);
         }
 
         to {
             opacity: 0;
-            transform: translateX(-50%) translateY(20px);
+            transform: translateY(20px);
         }
     }
 
@@ -180,6 +181,8 @@
 
     @media (max-width: 768px) {
         bottom: 24px;
+        right: 16px;
+        left: auto;
         padding: 10px 16px;
 
         .text-content {

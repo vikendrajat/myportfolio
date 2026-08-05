@@ -61,12 +61,11 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
 
     const handlePointerOver = (e) => {
         if (e) e.stopPropagation();
-        console.log(`[SocialBarrel Debug] onPointerOver -> ${label} at position [${position.join(', ')}]`);
         if (isTouch) return;
         document.body.style.cursor = 'pointer';
         setHovered(true);
 
-        // Animate brush reveal shader
+        // Animate pencil brush stroke reveal shader
         if (materialRef.current) {
             gsap.to(materialRef.current, {
                 uProgress: 1.0,
@@ -75,40 +74,18 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
                 overwrite: true
             });
         }
-
-        // Animate painted layer opacity smoothly from 0 to 1
-        if (paintedRef.current && paintedRef.current.material) {
-            if (hideDelayRef.current) hideDelayRef.current.kill();
-            gsap.to(paintedRef.current.material, {
-                opacity: 1.0,
-                duration: 0.4,
-                ease: 'power2.out',
-                overwrite: true
-            });
-        }
     };
 
     const handlePointerOut = (e) => {
         if (e) e.stopPropagation();
-        console.log(`[SocialBarrel Debug] onPointerOut -> ${label} at position [${position.join(', ')}]`);
         if (isTouch) return;
         document.body.style.cursor = 'auto';
         setHovered(false);
 
-        // Reverse brush reveal shader
+        // Reverse pencil brush stroke reveal shader
         if (materialRef.current) {
             gsap.to(materialRef.current, {
                 uProgress: 0.0,
-                duration: 0.5,
-                ease: 'power2.out',
-                overwrite: true
-            });
-        }
-
-        // Fade out painted layer opacity from 1 to 0
-        if (paintedRef.current && paintedRef.current.material) {
-            gsap.to(paintedRef.current.material, {
-                opacity: 0.0,
                 duration: 0.5,
                 ease: 'power2.out',
                 overwrite: true
@@ -122,26 +99,23 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
             position={position}
             rotation={rotation}
         >
-            {/* Painted Layer (Behind) - starts transparent (opacity: 0) and fades in smoothly on hover */}
-            <mesh ref={paintedRef} position={[0, 0, -0.001]} visible={true} raycast={() => null}>
+            {/* Painted Layer (Behind) */}
+            <mesh ref={paintedRef} position={[0, 0, 0.01]} visible={true} raycast={() => null}>
                 <planeGeometry args={scale} />
                 <meshBasicMaterial color="#fcf3c6"
                     map={texturePainted}
                     transparent={true}
-                    opacity={0.0}
                     alphaTest={0.01}
+                    roughness={0.8}
                     side={THREE.DoubleSide}
-                    onBeforeCompile={paintOnBeforeCompile}
-                    needsUpdate={!!paintOnBeforeCompile}
                 />
             </mesh>
 
-            {/* Sketch overlay (Front) - brush-stroke discard reveals painted color beneath */}
+            {/* Sketch overlay (Front) - depthWrite={false} for clean pencil reveal */}
             <mesh
-                position={[0, 0, 0]}
+                position={[0, 0, 0.02]}
                 onClick={(e) => {
                     e.stopPropagation();
-                    console.log(`[SocialBarrel Debug] onClick -> ${label} at position [${position.join(', ')}]`);
                     onClick && onClick();
                 }}
                 onPointerOver={handlePointerOver}
@@ -152,11 +126,11 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
                     ref={materialRef}
                     map={texture}
                     transparent={true}
-                    alphaTest={0.1}
-                    side={THREE.DoubleSide}
+                    alphaTest={0.05}
+                    roughness={0.8}
+                    depthWrite={false}
                     uProgress={0.0}
-                    paintUniforms={paintUniforms}
-                    paintConfig={{dirX: 1.0, dirY: 0.0, dirZ: -0.1, startDist: -5.0, endDist: 55.0, noiseAxes: 'yz'}}
+                    side={THREE.DoubleSide}
                 />
             </mesh>
 
@@ -164,12 +138,12 @@ const SocialBarrel = ({ position, rotation = [0, 0, 0], texturePath, label, onCl
                 <Text
                     ref={textRef}
                     raycast={() => null}
-                    position={[0, scale[1] * 0.26, 0.05]} // Adjust Y position to hit the wooden board on top of the barrel
+                    position={[0, scale[1] * 0.26, 0.03]} // Adjust Y position to hit the wooden board on top of the barrel
                     rotation={[0, 0, 0.03]} // Slight tilt to match a drawn wooden board
                     fontSize={scale[0] * 0.14}
                     font="/fonts/CabinSketch-Bold.ttf"
                     color="#111111"
-                    fillOpacity={paintUniforms ? 0 : 1}
+                    fillOpacity={1}
                     anchorX="center"
                     anchorY="middle"
                 >

@@ -52,13 +52,12 @@ const EntranceDoors = ({
 
     // Dla hooków tekstur musimy obliczyć to raz na starcie
     const isMobileDevice = typeof window !== 'undefined' && (isTouchDevice() || window.innerWidth < 1000);
-    const dummyTex = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-
+    // Front Layer: White & Black Hand-Drawn Sketch Doors (Default state)
     const frameTexture = useTexture('/textures/doors/frame_sketch.webp');
-    const doorLeftTexture = useTexture('/textures/doors/door_left_sketch.webp');
-    const doorRightTexture = useTexture('/textures/doors/door_right_sketch.webp');
+    const doorLeftTexture = useTexture('/textures/doors/door_left_sketch.png');
+    const doorRightTexture = useTexture('/textures/doors/door_right_sketch.png');
 
-    // Mobile optimization: Don't load painted textures or handles on phones
+    // Back Layer: Full-Color Wooden Doors + Badges (Revealed on mouse hover)
     const doorRightPaintedTexture = useTexture(isMobileDevice ? dummyTex : '/textures/doors/door_right_painted.webp');
     const doorLeftPaintedTexture = useTexture(isMobileDevice ? dummyTex : '/textures/doors/door_left_painted.webp');
     const handleLeftTexture = useTexture('/textures/doors/handle_left_sketch.webp');
@@ -670,49 +669,6 @@ const EntranceDoors = ({
 
             {/* LEFT DOOR */}
             <group ref={leftDoorRef} position={[-doorWidth, doorCenterY, 0]}>
-                {/* Custom Stickers to cover old tech stack stickers - LEFT DOOR */}
-                <group position={[doorWidth / 2, 0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.075}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        AI / ML Dev 🤖
-                    </Text>
-                </group>
-
-                <group position={[doorWidth / 2, -0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.065}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        @amitsingh.dev
-                    </Text>
-                </group>
-
                 {/* Solid 3D Door Body with edge texture */}
                 <mesh
                     position={[doorWidth / 2, 0, 0.06]}
@@ -794,48 +750,6 @@ const EntranceDoors = ({
 
             {/* RIGHT DOOR */}
             <group ref={rightDoorRef} position={[doorWidth, doorCenterY, 0]}>
-                {/* Custom Stickers to cover old tech stack stickers - RIGHT DOOR */}
-                <group position={[-doorWidth / 2, 0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.075}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        Blogging ✍️
-                    </Text>
-                </group>
-
-                <group position={[-doorWidth / 2, -0.45, 0.091]}>
-                    <mesh position={[0.01, -0.01, -0.002]}>
-                        <planeGeometry args={[0.73, 0.38]} />
-                        <meshBasicMaterial color="#311059" transparent opacity={0.7} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.001]}>
-                        <planeGeometry args={[0.7, 0.35]} />
-                        <meshBasicMaterial color="#fcf3c6" />
-                    </mesh>
-                    <Text
-                        position={[0, 0.02, 0.001]}
-                        fontSize={0.07}
-                        color="#311059"
-                        anchorX="center"
-                        anchorY="middle"
-                        font="/fonts/CabinSketch-Bold.ttf"
-                    >
-                        Web Dev 💻
-                    </Text>
-                </group>
 
                 {/* Solid 3D Door Body with edge texture */}
                 <mesh
