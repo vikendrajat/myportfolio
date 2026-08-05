@@ -1,8 +1,6 @@
-# 🎨 Sketch Portfolio
+# 🎨 Amit Singh - AI / ML Developer Portfolio
 
-> **An immersive, hand-drawn 3D interactive portfolio experience built with React 19, Three.js, React Three Fiber, and GSAP.**
-
-🌐 **Live Demo:** [https://sketch-portfolio.shajith870.workers.dev/](https://sketch-portfolio.shajith870.workers.dev/)
+> **An immersive, hand-drawn 3D interactive portfolio experience for Amit Singh (AI/ML Developer at FREEKEY.AI), built with React 19, Three.js, React Three Fiber, and GSAP.**
 
 ---
 
